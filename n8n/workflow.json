@@ -1,0 +1,147 @@
+{
+  "name": "Global VAT & Tax ID Validation API - client examples",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e2000000-0000-4000-8000-000000000001",
+      "name": "When clicking Test workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-620, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://global-vat-tax-id-validation-api.p.rapidapi.com/v1/jurisdictions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-vat-tax-id-validation-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "e2000000-0000-4000-8000-000000000002",
+      "name": "Support matrix",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-400, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://global-vat-tax-id-validation-api.p.rapidapi.com/v1/tax-id/validate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-vat-tax-id-validation-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"tax_id\":\"de 136 695 976\",\"country\":\"DE\"}",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "e2000000-0000-4000-8000-000000000003",
+      "name": "Validate one VAT ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-180, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://global-vat-tax-id-validation-api.p.rapidapi.com/v1/tax-ids/validate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-vat-tax-id-validation-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"items\":[{\"id\":\"cust-88\",\"tax_id\":\"FR 40 303 265 045\"},{\"id\":\"cust-89\",\"tax_id\":\"FR 40 303 265 046\"}]}",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "e2000000-0000-4000-8000-000000000004",
+      "name": "Validate batch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [40, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://global-vat-tax-id-validation-api.p.rapidapi.com/v1/tax-id/detect",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-vat-tax-id-validation-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"items\":[{\"id\":\"x\",\"tax_id\":\"DE136695976\"}]}",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "e2000000-0000-4000-8000-000000000005",
+      "name": "Detect jurisdiction",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://global-vat-tax-id-validation-api.p.rapidapi.com/v1/jurisdictions/DE",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-vat-tax-id-validation-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "e2000000-0000-4000-8000-000000000006",
+      "name": "Germany jurisdiction",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Test workflow": {
+      "main": [
+        [
+          { "node": "Support matrix", "type": "main", "index": 0 },
+          { "node": "Validate one VAT ID", "type": "main", "index": 0 },
+          { "node": "Validate batch", "type": "main", "index": 0 },
+          { "node": "Detect jurisdiction", "type": "main", "index": 0 },
+          { "node": "Germany jurisdiction", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
